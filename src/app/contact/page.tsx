@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Rob Cazin for Shopify development, 3D animation, scoring, and sound design projects.",
+  description: "Get in touch with Rob Cazin for Shopify theme builds, 3D animation, scoring, and sound design projects.",
 };
 
 export default function ContactPage() {
@@ -26,7 +26,7 @@ export default function ContactPage() {
           className="text-base leading-relaxed mb-6"
           style={{ color: "var(--text-dim)" }}
         >
-          For Shopify theme development, 3D animation and motion work, scoring
+          For Shopify theme builds, 3D animation and motion work, scoring
           commissions, sound design projects, or licensing inquiries — reach out directly.
         </p>
         <p

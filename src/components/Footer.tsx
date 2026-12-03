@@ -25,7 +25,7 @@ export default function Footer() {
             Rob Cazin
           </p>
           <p className="text-xs" style={{ color: "var(--text-dim)" }}>
-            Full-Stack Developer · 3D Animator · Composer · Sound Designer
+            Designer · 3D Animator · Composer · Sound Designer
           </p>
         </div>
 

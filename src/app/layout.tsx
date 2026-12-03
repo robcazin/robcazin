@@ -21,16 +21,16 @@ const jbMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Rob Cazin — Full-Stack Developer, 3D Animator, Composer & Sound Designer",
+    default: "Rob Cazin — Designer, 3D Animator, Composer & Sound Designer",
     template: "%s — Rob Cazin",
   },
   description:
-    "Portfolio for Rob Cazin — full-stack developer, Shopify specialist, 3D animator, composer, and sound designer. Bespoke Shopify themes, 3D animation since 1992, original scores, and sound design.",
+    "Portfolio for Rob Cazin — designer building Shopify themes and web projects with agent-directed workflows. 3D animator since 1992, composer, and sound designer.",
   metadataBase: new URL("https://robcazin.com"),
   openGraph: {
-    title: "Rob Cazin — Full-Stack Developer, 3D Animator, Composer & Sound Designer",
+    title: "Rob Cazin — Designer, 3D Animator, Composer & Sound Designer",
     description:
-      "Bespoke Shopify themes, 3D animation since 1992, original scores, and sound design. Available for remote freelance work.",
+      "Self-taught generalist building Shopify themes and web projects. 3D animation since 1992, original scores, and sound design. Available for remote work.",
     url: "https://robcazin.com",
     siteName: "Rob Cazin",
     locale: "en_US",
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Rob Cazin — Full-Stack Developer, 3D Animator, Composer & Sound Designer",
+    title: "Rob Cazin — Designer, 3D Animator, Composer & Sound Designer",
     description:
-      "Bespoke Shopify themes, 3D animation since 1992, original scores, and sound design.",
+      "Shopify themes and web projects with agent-directed workflows. 3D animation since 1992, original scores, and sound design.",
   },
 };
 

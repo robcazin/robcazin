@@ -1,7 +1,7 @@
 {
   "slug": "web",
   "title": "Web & Shopify",
-  "blurb": "Full-stack web development and bespoke Shopify themes — custom builds from design to launch.",
+  "blurb": "Bespoke Shopify themes and web projects — built with an agent-directed workflow from design to launch.",
   "accent": "#6366f1",
   "tracks": [
     {
@@ -10,7 +10,7 @@
       "kind": "link",
       "url": "https://saffroncottage.shop",
       "year": 2024,
-      "notes": "Premium home decor store built on a custom Shopify theme. Started from the Sense theme, built from designer Susan Clickner's mock-ups. Design-to-code implementation, motion and typography polish, full launch QA. Liquid templating, custom sections, responsive design, performance optimization.",
+      "notes": "Premium home decor store built on a custom Shopify theme. Started from the Sense theme, built from designer Susan Clickner's mock-ups using an agent-directed development workflow. Design-to-code implementation, motion and typography polish, full launch QA. Liquid templating, custom sections, responsive design, performance optimization.",
       "meta": {
         "platform": "Shopify",
         "theme": "Sense (custom)",
@@ -37,7 +37,7 @@
       "kind": "link",
       "url": "https://icontheory.com",
       "year": 2021,
-      "notes": "Co-founded brand strategy and design studio. Next.js site deployed on Vercel. Brand strategy, design services, and dynamic web development for clients in various industries.",
+      "notes": "Co-founded brand strategy and design studio. Next.js site deployed on Vercel, built with agent-directed development. Brand strategy, design services, and web projects for clients in various industries.",
       "meta": {
         "platform": "Next.js / Vercel",
         "role": "Co-Founder, Web Developer",

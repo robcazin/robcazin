@@ -17,7 +17,7 @@ export default function HomePage() {
       >
         <div className="max-w-3xl mx-auto">
           <p className="label-caps mb-6" style={{ color: "var(--text-dim)" }}>
-            Full-Stack Developer · 3D Animator · Composer · Sound Designer
+            Designer · 3D Animator · Composer · Sound Designer
           </p>
           <h1
             id="hero-heading"
@@ -30,16 +30,15 @@ export default function HomePage() {
             className="text-lg sm:text-xl leading-relaxed max-w-xl"
             style={{ color: "var(--text-dim)" }}
           >
-            Original scores for film, TV, and theatre. Bespoke Shopify theme development
-            and full-stack web builds. 3D animation and motion work since 1992. Sound design
-            and composition. The work spans from custom ecommerce at scale to scoring shadow
-            puppetry premiering at BAM to sound design for Sundance.
+            Self-taught generalist building Shopify themes and web projects with an 
+            agent-directed workflow. 3D animation and motion since 1992. Original scores 
+            for film, TV, and theatre. Sound design and composition.
           </p>
           <p
             className="text-base leading-relaxed max-w-xl mt-6"
             style={{ color: "var(--text-dim)" }}
           >
-            Available for remote Shopify theme builds, 3D animation, motion design, and original scores.
+            Available for remote work — Shopify theme builds, 3D animation, motion design, and scoring.
           </p>
           <div className="flex flex-wrap gap-4 mt-10">
             <Link
@@ -115,35 +114,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Feathers of Fire callout ─────────────────────────────────── */}
+      {/* ── Selected Credits ─────────────────────────────────────────── */}
       <section
         className="px-6 py-16 border-y"
         style={{ borderColor: "var(--line)", background: "var(--surface)" }}
-        aria-labelledby="credit-heading"
+        aria-labelledby="credits-heading"
       >
         <div className="max-w-3xl mx-auto">
-          <p className="label-caps mb-4" style={{ color: "var(--text-dim)" }}>
-            Featured Credit
-          </p>
           <h2
-            id="credit-heading"
-            className="text-2xl font-semibold mb-4"
-            style={{ color: "var(--text)" }}
+            id="credits-heading"
+            className="text-xs font-semibold tracking-widest uppercase mb-8"
+            style={{ color: "var(--text-dim)" }}
           >
-            Feathers of Fire — Sound Design
+            Selected Credits
           </h2>
-          <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--text-dim)" }}>
-            Shadow play adaptation of the Sufi epic <em>Conference of the Birds</em>.
-            Premiered San Francisco 01.16.16, opened at BAM 02.05.16. Directed
-            by Hamid Rahmanian, puppet &amp; illustration by Syd Fini.
-          </p>
-          <Link
-            href="/work/film-theatre"
-            className="label-caps transition-colors hover:text-[var(--text)]"
-            style={{ color: "var(--accent)" }}
-          >
-            View Film &amp; Theatre →
-          </Link>
+          <ul className="space-y-4" style={{ listStyle: "none", padding: 0 }}>
+            <li className="flex flex-col sm:flex-row sm:items-baseline gap-2 pb-4" style={{ borderBottom: "1px solid var(--line)" }}>
+              <span className="text-base font-medium" style={{ color: "var(--text)" }}>
+                Feathers of Fire
+              </span>
+              <span className="text-sm" style={{ color: "var(--text-dim)" }}>
+                Sound Design — BAM, 2016
+              </span>
+            </li>
+            <li className="flex flex-col sm:flex-row sm:items-baseline gap-2 pb-4" style={{ borderBottom: "1px solid var(--line)" }}>
+              <span className="text-base font-medium" style={{ color: "var(--text)" }}>
+                Sangam
+              </span>
+              <span className="text-sm" style={{ color: "var(--text-dim)" }}>
+                Sound Design — Sundance, 2004
+              </span>
+            </li>
+            <li className="flex flex-col sm:flex-row sm:items-baseline gap-2 pb-4" style={{ borderBottom: "1px solid var(--line)" }}>
+              <span className="text-base font-medium" style={{ color: "var(--text)" }}>
+                CBS Sports Super Bowl
+              </span>
+              <span className="text-sm" style={{ color: "var(--text-dim)" }}>
+                Director of 3D, Limelite Digital — Emmy Award
+              </span>
+            </li>
+          </ul>
         </div>
       </section>
 
