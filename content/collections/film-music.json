@@ -59,7 +59,7 @@
       "kind": "audio",
       "src": "/audio/film-music/orkestra.m4a",
       "year": 2018,
-      "notes": "Dense orchestral generative piece — placeholder placement; move or retitle as needed.",
+      "notes": "Dense orchestral piece exploring layered harmonic textures.",
       "meta": {
         "generative": false,
         "tuning": "A = 440 Hz",
@@ -81,7 +81,7 @@
       "title": "Heal",
       "kind": "audio",
       "src": "/audio/film-music/heal.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Atmospheric piece exploring sustained harmonic development.",
       "meta": {
         "format": "m4a",
         "visualizer": "audio-ripples",
@@ -107,7 +107,7 @@
       "title": "Peking to Paris",
       "kind": "audio",
       "src": "/audio/film-music/peking-to-paris.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Atmospheric piece exploring sustained harmonic development.",
       "meta": {
         "format": "m4a",
         "visualizer": "abyssal-fractals",

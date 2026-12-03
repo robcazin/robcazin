@@ -1,12 +1,13 @@
 {
   "order": [
+    "web",
+    "animation",
     "science",
     "journeys",
     "vaurals",
     "film-music",
     "guitar-improv",
     "film-theatre",
-    "animation",
     "anomalies",
     "fragments"
   ]

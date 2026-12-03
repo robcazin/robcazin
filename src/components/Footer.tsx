@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const externalLinks = [
-  { label: "So! Animation", href: "http://so-animation.com" },
-  { label: "Icon Theory", href: "http://www.icontheory.com" },
+  { label: "So! Animation", href: "https://so-animation.com/work/" },
+  { label: "Icon Theory", href: "https://icontheory.com" },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/robcazin",
@@ -25,7 +25,7 @@ export default function Footer() {
             Rob Cazin
           </p>
           <p className="text-xs" style={{ color: "var(--text-dim)" }}>
-            Composer · Visual Artist · Musician · Sound Designer
+            Designer · 3D Animator · Composer · Sound Designer
           </p>
         </div>
 

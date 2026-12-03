@@ -31,6 +31,14 @@ function AudioIcon() {
   );
 }
 
+function LinkIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      <path d="M9 6.5L10.5 5C11.3 4.2 11.3 2.8 10.5 2L10 1.5C9.2 0.7 7.8 0.7 7 1.5L5.5 3M3 5.5L1.5 7C0.7 7.8 0.7 9.2 1.5 10L2 10.5C2.8 11.3 4.2 11.3 5 10.5L6.5 9M4.5 7.5L7.5 4.5" />
+    </svg>
+  );
+}
+
 export default function TrackRow({
   track,
   collection,
@@ -46,20 +54,29 @@ export default function TrackRow({
   const accent = collection.accent ?? "var(--accent)";
   const highlighted = isCurrent || detailActive;
   const [hovered, setHovered] = useState(false);
+  
+  const isLink = track.kind === "link" || track.kind === "tool";
+  const isMedia = track.kind === "audio" || track.kind === "video";
+
+  const handleClick = () => {
+    if (isLink && track.url) {
+      window.open(track.url, "_blank", "noopener,noreferrer");
+    } else if (isMedia) {
+      onPin?.(track.id);
+      playTrack(track, collection);
+    }
+  };
 
   return (
     <li>
       <button
-        onClick={() => {
-          onPin?.(track.id);
-          playTrack(track, collection);
-        }}
+        onClick={handleClick}
         onMouseEnter={() => {
           setHovered(true);
-          onPreview?.(track.id);
+          if (isMedia) onPreview?.(track.id);
         }}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => onPreview?.(track.id)}
+        onFocus={() => isMedia && onPreview?.(track.id)}
         className="w-full text-left flex items-center gap-4 px-4 py-3.5 group transition-colors"
         style={{
           borderBottom: "1px solid var(--line)",
@@ -68,7 +85,7 @@ export default function TrackRow({
               ? `color-mix(in srgb, ${accent} 28%, var(--bg))`
               : undefined,
         }}
-        aria-label={`Play ${track.title}`}
+        aria-label={isLink ? `Open ${track.title}` : `Play ${track.title}`}
         aria-pressed={isCurrent}
       >
         {/* Index / play indicator */}
@@ -76,7 +93,11 @@ export default function TrackRow({
           className="font-mono-readout w-6 shrink-0 text-right"
           style={{ color: isCurrent ? accent : "var(--text-dim)" }}
         >
-          {isCurrent ? (
+          {isLink ? (
+            <span style={{ color: hovered ? accent : "var(--text-dim)" }}>
+              <LinkIcon />
+            </span>
+          ) : isCurrent ? (
             isPlaying ? (
               <span className="inline-flex gap-0.5 items-end h-3">
                 <span
@@ -108,7 +129,7 @@ export default function TrackRow({
           ) : (
             <span className="group-hover:hidden">{index + 1}</span>
           )}
-          {!isCurrent && (
+          {!isCurrent && !isLink && (
             <span className="hidden group-hover:inline" style={{ color: accent }}>
               {track.kind === "video" ? <VideoIcon /> : <AudioIcon />}
             </span>
@@ -126,12 +147,12 @@ export default function TrackRow({
         </div>
 
         {/* Kind badge */}
-        {track.kind === "video" && (
+        {(track.kind === "video" || track.kind === "link" || track.kind === "tool") && (
           <span
             className="label-caps shrink-0 hidden sm:block"
             style={{ color: "var(--text-dim)" }}
           >
-            video
+            {track.kind === "link" ? "external" : track.kind}
           </span>
         )}
 
