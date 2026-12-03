@@ -17,7 +17,7 @@ export default function HomePage() {
       >
         <div className="max-w-3xl mx-auto">
           <p className="label-caps mb-6" style={{ color: "var(--text-dim)" }}>
-            Composer · Visual Artist · Musician · Sound Designer
+            Full-Stack Developer · 3D Animator · Composer · Sound Designer
           </p>
           <h1
             id="hero-heading"
@@ -30,16 +30,36 @@ export default function HomePage() {
             className="text-lg sm:text-xl leading-relaxed max-w-xl"
             style={{ color: "var(--text-dim)" }}
           >
-            Original scores for film, TV, Advertising and theatre. Generative composition.
-            Guitar improvisation. Sound design. The work spans from scoring
-            shadow puppetry premiering at BAM to sound design for Sundance to physics-informed generative
-            audio.
+            Original scores for film, TV, and theatre. Bespoke Shopify theme development
+            and full-stack web builds. 3D animation and motion work since 1992. Sound design
+            and composition. The work spans from custom ecommerce at scale to scoring shadow
+            puppetry premiering at BAM to sound design for Sundance.
           </p>
-          <div className="flex gap-4 mt-10">
+          <p
+            className="text-base leading-relaxed max-w-xl mt-6"
+            style={{ color: "var(--text-dim)" }}
+          >
+            Available for remote Shopify theme builds, 3D animation, motion design, and original scores.
+          </p>
+          <div className="flex flex-wrap gap-4 mt-10">
             <Link
-              href="/work"
+              href="/work/web"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-all hover:opacity-80 text-[#A3BCEF] visited:text-[#A3BCEF]"
               style={{ background: "var(--accent)" }}
+            >
+              Shopify & Web
+            </Link>
+            <Link
+              href="/work/animation"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-all hover:opacity-80 text-[#A3BCEF] visited:text-[#A3BCEF]"
+              style={{ background: "var(--accent)" }}
+            >
+              3D & Animation
+            </Link>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium border transition-colors hover:bg-[var(--surface)]"
+              style={{ color: "var(--text)", borderColor: "var(--line)" }}
             >
               Browse Work
             </Link>

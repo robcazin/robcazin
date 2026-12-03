@@ -1,17 +1,35 @@
 {
   "slug": "animation",
   "title": "Animation & Motion",
-  "blurb": "3D animation and motion work \u2014 from the Cubicomp and Softimage era through Director of 3D.",
+  "blurb": "3D animation and motion work since 1992 — commercial, character animation, and product visualization. Founded So! Animation in 1992.",
   "accent": "#3ad6a0",
   "tracks": [
     {
+      "id": "so-animation-current-reel",
+      "title": "Current Animation Work",
+      "kind": "link",
+      "url": "https://so-animation.com/work/",
+      "year": 2024,
+      "notes": "Current commercial and character animation reel from So! Animation. Includes Steve Miller Band tour visuals, Virgin Media commercial spots (Mel B), I Want Your Money! sizzle reels, and character work. Founded So! Animation in 1992 — 34 years of 3D production, from Softimage and Limelite era through current character and commercial work.",
+      "meta": { 
+        "company": "So! Animation",
+        "founded": 1992,
+        "work": ["Commercial spots", "Character animation", "Tour visuals", "Product visualization"]
+      }
+    },
+    {
       "id": "softimage-demo-1994",
-      "title": "Softimage Demo Reel (1994)",
+      "title": "Softimage Demo Reel (1994) — Early Work",
       "kind": "video",
       "src": "/video/animation/softimage-demo-1994.mp4",
       "year": 1994,
-      "notes": "Softimage product demo reel featuring Rob in interview segments about the software. Early 3D animation, Limelite / Director-of-3D era.",
-      "meta": { "software": "Softimage", "era": "1993\u201394" }
+      "notes": "Historic Softimage product demo reel featuring Rob in interview segments about the software. Early 3D animation from Limelite / Director-of-3D era. Won an Emmy at CBS Sports.",
+      "meta": { 
+        "software": "Softimage", 
+        "era": "1993–94",
+        "role": "Director of 3D at Limelite Digital",
+        "awards": "Emmy — CBS Sports Super Bowl broadcast"
+      }
     }
   ]
 }

@@ -3,7 +3,7 @@ import AboutTimeline from "@/components/AboutTimeline";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "About — Rob Cazin",
+  title: "About",
   description:
     "The story behind Rob Cazin — from a Wurlitzer organ under the furniture to fifty years of image, sound, and machine.",
 };

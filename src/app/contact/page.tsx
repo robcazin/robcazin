@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Rob Cazin.",
+  description: "Get in touch with Rob Cazin for Shopify development, 3D animation, scoring, and sound design projects.",
 };
 
 export default function ContactPage() {
@@ -23,11 +23,17 @@ export default function ContactPage() {
         <div style={{ borderBottom: "1px solid var(--line)", marginBottom: "2.5rem" }} />
 
         <p
-          className="text-base leading-relaxed mb-10"
+          className="text-base leading-relaxed mb-6"
           style={{ color: "var(--text-dim)" }}
         >
-          For scoring commissions, sound design projects, licensing, or
-          anything else — reach out directly.
+          For Shopify theme development, 3D animation and motion work, scoring
+          commissions, sound design projects, or licensing inquiries — reach out directly.
+        </p>
+        <p
+          className="text-sm leading-relaxed mb-10"
+          style={{ color: "var(--text-dim)" }}
+        >
+          Open for select remote freelance work — Shopify, 3D/animation, and scoring.
         </p>
 
         {/* Email CTA */}

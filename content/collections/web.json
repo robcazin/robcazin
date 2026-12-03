@@ -1,0 +1,48 @@
+{
+  "slug": "web",
+  "title": "Web & Shopify",
+  "blurb": "Full-stack web development and bespoke Shopify themes — custom builds from design to launch.",
+  "accent": "#6366f1",
+  "tracks": [
+    {
+      "id": "saffron-cottage",
+      "title": "Saffron Cottage — Bespoke Shopify Theme",
+      "kind": "link",
+      "url": "https://saffroncottage.shop",
+      "year": 2024,
+      "notes": "Premium home decor store built on a custom Shopify theme. Started from the Sense theme, built from designer Susan Clickner's mock-ups. Design-to-code implementation, motion and typography polish, full launch QA. Liquid templating, custom sections, responsive design, performance optimization.",
+      "meta": {
+        "platform": "Shopify",
+        "theme": "Sense (custom)",
+        "designer": "Susan Clickner",
+        "category": "Premium home decor"
+      }
+    },
+    {
+      "id": "colorflex",
+      "title": "ColorFlex — Pattern Recolor Tool",
+      "kind": "tool",
+      "year": 2024,
+      "notes": "TODO: Add screen recording or screenshots. Canvas-based pattern recoloring and compositing tool for Shopify product configurators. Mask-based workflow for multi-layer pattern manipulation. Built for Mohawk and Bassett product lines. Real-time preview, color space conversion, export pipeline integration.",
+      "meta": {
+        "platform": "Shopify App",
+        "tech": "Canvas API, JavaScript",
+        "features": ["Mask-based compositing", "Real-time preview", "Pattern layering"],
+        "clients": ["Mohawk", "Bassett"]
+      }
+    },
+    {
+      "id": "icontheory",
+      "title": "Icon Theory — Next.js Brand Site",
+      "kind": "link",
+      "url": "https://icontheory.com",
+      "year": 2021,
+      "notes": "Co-founded brand strategy and design studio. Next.js site deployed on Vercel. Brand strategy, design services, and dynamic web development for clients in various industries.",
+      "meta": {
+        "platform": "Next.js / Vercel",
+        "role": "Co-Founder, Web Developer",
+        "tech": ["React", "Next.js", "Vercel"]
+      }
+    }
+  ]
+}

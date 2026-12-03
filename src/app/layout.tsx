@@ -21,12 +21,27 @@ const jbMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Rob Cazin — Composer, Visual Artist, Musician & Sound Designer",
-    template: "%s · Rob Cazin",
+    default: "Rob Cazin — Full-Stack Developer, 3D Animator, Composer & Sound Designer",
+    template: "%s — Rob Cazin",
   },
   description:
-    "Portfolio site for Rob Cazin — composer, sound designer, guitarist, and visual artist. Original scores, sound design, improvisation, and generative work.",
+    "Portfolio for Rob Cazin — full-stack developer, Shopify specialist, 3D animator, composer, and sound designer. Bespoke Shopify themes, 3D animation since 1992, original scores, and sound design.",
   metadataBase: new URL("https://robcazin.com"),
+  openGraph: {
+    title: "Rob Cazin — Full-Stack Developer, 3D Animator, Composer & Sound Designer",
+    description:
+      "Bespoke Shopify themes, 3D animation since 1992, original scores, and sound design. Available for remote freelance work.",
+    url: "https://robcazin.com",
+    siteName: "Rob Cazin",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Rob Cazin — Full-Stack Developer, 3D Animator, Composer & Sound Designer",
+    description:
+      "Bespoke Shopify themes, 3D animation since 1992, original scores, and sound design.",
+  },
 };
 
 export default function RootLayout({
