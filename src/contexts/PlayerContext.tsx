@@ -250,6 +250,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
       const audio = audioRef.current;
       if (!audio) return;
+      
+      // Only play tracks that have a src (audio/video), not link/tool kinds
+      if (!track.src) return;
 
       ensureAudioContext();
       void audioCtxRef.current?.resume();

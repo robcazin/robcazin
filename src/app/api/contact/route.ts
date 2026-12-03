@@ -22,7 +22,23 @@ export async function POST(request: Request) {
       );
     }
 
-    // Check if email credentials are configured
+    // For now, always use mailto fallback
+    // To enable SMTP email sending:
+    // 1. Install nodemailer: npm install nodemailer
+    // 2. Add SMTP env vars (see docs/CONTACT-FORM-SETUP.md)
+    // 3. Uncomment the nodemailer code below
+    
+    return NextResponse.json(
+      {
+        error: "EMAIL_NOT_CONFIGURED",
+        message: "Opening your email client...",
+        fallbackMailto: `mailto:rob@robcazin.com?subject=Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}%0D%0A%0D%0AFrom: ${encodeURIComponent(email)}`,
+      },
+      { status: 503 }
+    );
+
+    /* Uncomment this section after installing nodemailer:
+    
     const hasEmailConfig =
       process.env.SMTP_HOST &&
       process.env.SMTP_PORT &&
@@ -32,8 +48,6 @@ export async function POST(request: Request) {
       process.env.SMTP_TO;
 
     if (!hasEmailConfig) {
-      // No email configured - return a special response code
-      // The client will handle this by opening mailto
       return NextResponse.json(
         {
           error: "EMAIL_NOT_CONFIGURED",
@@ -44,54 +58,50 @@ export async function POST(request: Request) {
       );
     }
 
-    // Send email using nodemailer (only if configured)
-    // Note: nodemailer would need to be installed for this to work
-    // For now, we'll use a simple fetch to a third-party service or SMTP
-    const nodemailer = await import("nodemailer").catch(() => null);
+    try {
+      const nodemailer = await import("nodemailer");
 
-    if (!nodemailer) {
-      // Nodemailer not available, fall back to mailto
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: parseInt(process.env.SMTP_PORT || "587"),
+        secure: process.env.SMTP_PORT === "465",
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
+      });
+
+      await transporter.sendMail({
+        from: process.env.SMTP_FROM,
+        to: process.env.SMTP_TO || "rob@robcazin.com",
+        replyTo: email,
+        subject: `Website Contact from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+        html: `
+          <h3>New Contact Form Submission</h3>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Message:</strong></p>
+          <p>${message.replace(/\n/g, "<br>")}</p>
+        `,
+      });
+
+      return NextResponse.json(
+        { success: true, message: "Message sent successfully!" },
+        { status: 200 }
+      );
+    } catch (error) {
+      console.error("Email send error:", error);
       return NextResponse.json(
         {
           error: "EMAIL_NOT_CONFIGURED",
-          message: "Email service dependencies not available. Opening your email client...",
+          message: "Email service not available. Opening your email client...",
           fallbackMailto: `mailto:rob@robcazin.com?subject=Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}%0D%0A%0D%0AFrom: ${encodeURIComponent(email)}`,
         },
         { status: 503 }
       );
     }
-
-    // Create transporter
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_PORT === "465",
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
-
-    // Send email
-    await transporter.sendMail({
-      from: process.env.SMTP_FROM,
-      to: process.env.SMTP_TO || "rob@robcazin.com",
-      replyTo: email,
-      subject: `Website Contact from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      html: `
-        <h3>New Contact Form Submission</h3>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, "<br>")}</p>
-      `,
-    });
-
-    return NextResponse.json(
-      { success: true, message: "Message sent successfully!" },
-      { status: 200 }
-    );
+    */
   } catch (error) {
     console.error("Contact form error:", error);
     return NextResponse.json(

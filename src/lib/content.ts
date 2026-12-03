@@ -8,8 +8,9 @@ import type { Collection, Track } from "./types";
 const trackSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
-  kind: z.enum(["audio", "video"]),
-  src: z.string().min(1),
+  kind: z.enum(["audio", "video", "link", "tool"]),
+  src: z.string().min(1).optional(),
+  url: z.string().min(1).optional(),
   poster: z.string().optional(),
   duration: z.number().optional(),
   year: z.number().optional(),
