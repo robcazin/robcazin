@@ -218,94 +218,111 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     if (audioCtxRef.current) return;
     if (!audioRef.current) return;
 
-    type WindowWithWebkit = Window & { webkitAudioContext?: typeof AudioContext };
-    const Ctor =
-      window.AudioContext ||
-      (window as WindowWithWebkit).webkitAudioContext;
-    if (!Ctor) return;
+    try {
+      type WindowWithWebkit = Window & { webkitAudioContext?: typeof AudioContext };
+      const Ctor =
+        window.AudioContext ||
+        (window as WindowWithWebkit).webkitAudioContext;
+      if (!Ctor) return;
 
-    const ctx = new Ctor();
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = 2048;
-    analyser.smoothingTimeConstant = 0.8;
+      const ctx = new Ctor();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.8;
 
-    // createMediaElementSource consumes the element's output; route it through
-    // the analyser and back out to the speakers.
-    const source = ctx.createMediaElementSource(audioRef.current);
-    source.connect(analyser);
-    analyser.connect(ctx.destination);
+      // createMediaElementSource consumes the element's output; route it through
+      // the analyser and back out to the speakers.
+      const source = ctx.createMediaElementSource(audioRef.current);
+      source.connect(analyser);
+      analyser.connect(ctx.destination);
 
-    audioCtxRef.current = ctx;
-    analyserRef.current = analyser;
-    sourceRef.current = source;
+      audioCtxRef.current = ctx;
+      analyserRef.current = analyser;
+      sourceRef.current = source;
 
-    // Push into state → triggers a re-render so <Visualizer> gets the node.
-    setAnalyserNode(analyser);
-    setAudioContext(ctx);
+      // Push into state → triggers a re-render so <Visualizer> gets the node.
+      setAnalyserNode(analyser);
+      setAudioContext(ctx);
+    } catch (err) {
+      console.error("Failed to create AudioContext:", err);
+      // Continue without Web Audio - playback will work, just no visualization
+    }
   }, []);
 
   /* ─── playTrack ───────────────────────────────────────────────────────── */
   const playTrack = useCallback(
-    async (track: Track, collection: Collection) => {
-      if (track.kind === "video") {
-        // Video tracks are handled in the now-playing view; just set state
-        setCurrentTrack(track);
-        setCurrentCollection(collection);
-        // Queue the rest of the collection
-        const idx = collection.tracks.findIndex((t) => t.id === track.id);
-        const rest = idx >= 0 ? collection.tracks.slice(idx + 1) : [];
-        setQueueState(rest);
-        setStatus("idle");
-        return;
-      }
-
-      const audio = audioRef.current;
-      if (!audio) return;
-
-      // Pre-flight check: warn about FLAC on Safari before attempting playback
-      const isFlac = track.src.toLowerCase().endsWith('.flac');
-      const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-      
-      if (isFlac && isSafari) {
-        setCurrentTrack(track);
-        setCurrentCollection(collection);
-        setPlaybackError("FLAC audio is not supported on Safari/iOS. Please use desktop or a browser that supports FLAC.");
-        setStatus("error");
-        
-        // Still queue the rest so user can skip to next track
-        const idx = collection.tracks.findIndex((t) => t.id === track.id);
-        const rest = idx >= 0 ? collection.tracks.slice(idx + 1) : [];
-        setQueueState(rest);
-        return;
-      }
-
-      ensureAudioContext();
-      // On iOS, we must await AudioContext.resume() before playing.
-      // The audio element is connected to the Web Audio graph and won't
-      // produce sound if the context is suspended.
-      if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+    (track: Track, collection: Collection) => {
+      // Wrapper to catch any async errors and prevent app crashes
+      (async () => {
         try {
-          await audioCtxRef.current.resume();
+          if (track.kind === "video") {
+            // Video tracks are handled in the now-playing view; just set state
+            setCurrentTrack(track);
+            setCurrentCollection(collection);
+            // Queue the rest of the collection
+            const idx = collection.tracks.findIndex((t) => t.id === track.id);
+            const rest = idx >= 0 ? collection.tracks.slice(idx + 1) : [];
+            setQueueState(rest);
+            setStatus("idle");
+            return;
+          }
+
+          const audio = audioRef.current;
+          if (!audio) return;
+
+          // Pre-flight check: warn about FLAC on Safari before attempting playback
+          const isFlac = track.src.toLowerCase().endsWith('.flac');
+          const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+          
+          if (isFlac && isSafari) {
+            setCurrentTrack(track);
+            setCurrentCollection(collection);
+            setPlaybackError("FLAC audio is not supported on Safari/iOS. Please use desktop or a browser that supports FLAC.");
+            setStatus("error");
+            
+            // Still queue the rest so user can skip to next track
+            const idx = collection.tracks.findIndex((t) => t.id === track.id);
+            const rest = idx >= 0 ? collection.tracks.slice(idx + 1) : [];
+            setQueueState(rest);
+            return;
+          }
+
+          ensureAudioContext();
+          // On iOS, we must await AudioContext.resume() before playing.
+          // The audio element is connected to the Web Audio graph and won't
+          // produce sound if the context is suspended.
+          if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+            try {
+              await audioCtxRef.current.resume();
+            } catch (err) {
+              console.warn("AudioContext resume failed:", err);
+            }
+          }
+
+          audio.pause();
+          audio.src = track.src;
+          audio.load();
+          setPlaybackError(null);
+          setStatus("loading");
+          setCurrentTrack(track);
+          setCurrentCollection(collection);
+          setCurrentTime(0);
+          setDuration(0);
+
+          const idx = collection.tracks.findIndex((t) => t.id === track.id);
+          const rest = idx >= 0 ? collection.tracks.slice(idx + 1) : [];
+          setQueueState(rest);
+
+          audio.play().catch((err) => {
+            console.warn("Play failed:", err);
+            setStatus("paused");
+          });
         } catch (err) {
-          console.warn("AudioContext resume failed:", err);
+          console.error("playTrack error:", err);
+          setPlaybackError("Playback failed. Please try another track.");
+          setStatus("error");
         }
-      }
-
-      audio.pause();
-      audio.src = track.src;
-      audio.load();
-      setPlaybackError(null);
-      setStatus("loading");
-      setCurrentTrack(track);
-      setCurrentCollection(collection);
-      setCurrentTime(0);
-      setDuration(0);
-
-      const idx = collection.tracks.findIndex((t) => t.id === track.id);
-      const rest = idx >= 0 ? collection.tracks.slice(idx + 1) : [];
-      setQueueState(rest);
-
-      audio.play().catch(() => setStatus("paused"));
+      })();
     },
     [ensureAudioContext]
   );
@@ -350,26 +367,37 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   /* ─── togglePlay ──────────────────────────────────────────────────────── */
-  const togglePlay = useCallback(async () => {
-    const audio = audioRef.current;
-    if (!audio || !currentTrack || currentTrack.kind === "video") return;
-
-    ensureAudioContext();
-    // On iOS, we must await AudioContext.resume() before playing.
-    if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+  const togglePlay = useCallback(() => {
+    // Wrapper to catch any async errors and prevent app crashes
+    (async () => {
       try {
-        await audioCtxRef.current.resume();
-      } catch (err) {
-        console.warn("AudioContext resume failed:", err);
-      }
-    }
+        const audio = audioRef.current;
+        if (!audio || !currentTrack || currentTrack.kind === "video") return;
 
-    // Trust the element, not React status (can drift after route changes / buffering).
-    if (audio.paused || audio.ended) {
-      void audio.play().catch(() => setStatus("paused"));
-    } else {
-      audio.pause();
-    }
+        ensureAudioContext();
+        // On iOS, we must await AudioContext.resume() before playing.
+        if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+          try {
+            await audioCtxRef.current.resume();
+          } catch (err) {
+            console.warn("AudioContext resume failed:", err);
+          }
+        }
+
+        // Trust the element, not React status (can drift after route changes / buffering).
+        if (audio.paused || audio.ended) {
+          await audio.play().catch((err) => {
+            console.warn("Play failed:", err);
+            setStatus("paused");
+          });
+        } else {
+          audio.pause();
+        }
+      } catch (err) {
+        console.error("togglePlay error:", err);
+        setStatus("error");
+      }
+    })();
   }, [currentTrack, ensureAudioContext]);
 
   /* ─── seek ────────────────────────────────────────────────────────────── */
