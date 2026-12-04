@@ -61,14 +61,25 @@ const VOLUME_KEY = "rc_volume";
 function describeMediaError(audio: HTMLAudioElement, src: string): string {
   const err = audio.error;
   if (!err) return `Could not play ${src}`;
+  
+  // Detect FLAC on Safari/iOS
+  const isFlac = src.toLowerCase().endsWith('.flac');
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  
   switch (err.code) {
     case MediaError.MEDIA_ERR_ABORTED:
       return "Playback aborted.";
     case MediaError.MEDIA_ERR_NETWORK:
       return `Network error loading ${src}`;
     case MediaError.MEDIA_ERR_DECODE:
+      if (isFlac && isSafari) {
+        return "FLAC audio is not supported on Safari/iOS. Please use desktop or a browser that supports FLAC.";
+      }
       return "Decode error — file may be corrupt or use an unsupported codec.";
     case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED:
+      if (isFlac && isSafari) {
+        return "FLAC audio is not supported on Safari/iOS. Please use desktop or a browser that supports FLAC.";
+      }
       return `File not found or unsupported format: ${src}`;
     default:
       return `Playback failed for ${src}`;
@@ -235,7 +246,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   /* ─── playTrack ───────────────────────────────────────────────────────── */
   const playTrack = useCallback(
-    (track: Track, collection: Collection) => {
+    async (track: Track, collection: Collection) => {
       if (track.kind === "video") {
         // Video tracks are handled in the now-playing view; just set state
         setCurrentTrack(track);
@@ -251,8 +262,34 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const audio = audioRef.current;
       if (!audio) return;
 
+      // Pre-flight check: warn about FLAC on Safari before attempting playback
+      const isFlac = track.src.toLowerCase().endsWith('.flac');
+      const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      
+      if (isFlac && isSafari) {
+        setCurrentTrack(track);
+        setCurrentCollection(collection);
+        setPlaybackError("FLAC audio is not supported on Safari/iOS. Please use desktop or a browser that supports FLAC.");
+        setStatus("error");
+        
+        // Still queue the rest so user can skip to next track
+        const idx = collection.tracks.findIndex((t) => t.id === track.id);
+        const rest = idx >= 0 ? collection.tracks.slice(idx + 1) : [];
+        setQueueState(rest);
+        return;
+      }
+
       ensureAudioContext();
-      void audioCtxRef.current?.resume();
+      // On iOS, we must await AudioContext.resume() before playing.
+      // The audio element is connected to the Web Audio graph and won't
+      // produce sound if the context is suspended.
+      if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+        try {
+          await audioCtxRef.current.resume();
+        } catch (err) {
+          console.warn("AudioContext resume failed:", err);
+        }
+      }
 
       audio.pause();
       audio.src = track.src;
@@ -313,12 +350,19 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   /* ─── togglePlay ──────────────────────────────────────────────────────── */
-  const togglePlay = useCallback(() => {
+  const togglePlay = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio || !currentTrack || currentTrack.kind === "video") return;
 
     ensureAudioContext();
-    void audioCtxRef.current?.resume();
+    // On iOS, we must await AudioContext.resume() before playing.
+    if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
+      try {
+        await audioCtxRef.current.resume();
+      } catch (err) {
+        console.warn("AudioContext resume failed:", err);
+      }
+    }
 
     // Trust the element, not React status (can drift after route changes / buffering).
     if (audio.paused || audio.ended) {
