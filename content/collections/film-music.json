@@ -127,6 +127,33 @@
           "ambientDriftRate": 4
         }
       }
+    },
+    {
+      "id": "film-music-then-starlight",
+      "title": "Then...Starlight",
+      "kind": "audio",
+      "src": "/audio/film-music/then-starlight.m4a",
+      "meta": {
+        "format": "m4a"
+      }
+    },
+    {
+      "id": "film-music-time-is-still",
+      "title": "Time Is Still",
+      "kind": "audio",
+      "src": "/audio/film-music/time-is-still.wav",
+      "meta": {
+        "format": "wav"
+      }
+    },
+    {
+      "id": "film-music-new-angels",
+      "title": "New Angels",
+      "kind": "audio",
+      "src": "/audio/film-music/new-angels.m4a",
+      "meta": {
+        "format": "m4a"
+      }
     }
   ]
 }
