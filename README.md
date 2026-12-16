@@ -109,6 +109,30 @@ hidden** — handy for drafts. The slug becomes the route automatically via `gen
 | `meta` | no | freeform object → monospace lab readout |
 | `accent` | no | per-track override of collection accent |
 
+### 4. Publish your edits
+
+Edit the JSON, then run the publish script:
+
+```bash
+cd /Volumes/K3/jobs/robcazin/site-main-worktree
+./scripts/publish-content.sh "Monster Piano notes"
+```
+
+The script:
+
+1. Checks you are on `main`, fetches GitHub and fast-forwards to `origin/main`.
+2. Checks every changed JSON file under `content/` for syntax errors and stops if one is broken.
+3. Shows the changes in `content/` and asks `Publish these changes? [y/N]`.
+4. Commits only the files under `content/` (changes to other files are listed and left out), then pushes to `origin/main`. Vercel deploys robcazin.com from there.
+5. Watches the live page for up to about 3 minutes and says whether the new text is live.
+
+The commit message is optional; without one it uses "Update site content".
+Add a URL after the message to check a specific page, for example
+`./scripts/publish-content.sh "Notes" https://robcazin.com/work/journeys`.
+
+Other options: `--dry-run` does every check and shows the changes but does not commit or push.
+`--no-verify` skips the live-page check. `-y` answers the question with yes.
+
 ---
 
 ## Audio Hosting Options
