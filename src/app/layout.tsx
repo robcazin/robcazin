@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PlayerProvider } from "@/contexts/PlayerContext";
+import { PlayerErrorBoundary } from "@/components/PlayerErrorBoundary";
 import SiteBackground from "@/components/SiteBackground";
 import PlayerDock from "@/components/player/PlayerDock";
 import Nav from "@/components/Nav";
@@ -43,11 +44,13 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <SiteBackground />
         <div className="site-shell">
-          <PlayerProvider>
-            <Nav />
-            <main id="main-content">{children}</main>
-            <PlayerDock />
-          </PlayerProvider>
+          <PlayerErrorBoundary>
+            <PlayerProvider>
+              <Nav />
+              <main id="main-content">{children}</main>
+              <PlayerDock />
+            </PlayerProvider>
+          </PlayerErrorBoundary>
         </div>
       </body>
     </html>
