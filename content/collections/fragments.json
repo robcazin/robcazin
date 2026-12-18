@@ -10,7 +10,7 @@
       "kind": "audio",
       "src": "/audio/spacebossa.mp3",
       "year": 2016,
-      "notes": "Early sketch \u2014 placeholder until Rob supplies the real fragment audio.",
+      "notes": "Early compositional sketch exploring rhythmic patterns.",
       "meta": {
         "visualizer": "audio-waves",
         "waveformViz": {
@@ -25,7 +25,7 @@
       "title": "Bob",
       "kind": "audio",
       "src": "/audio/fragments/bob.m4a",
-      "notes": "Placeholder notes \u2014 refine credits and description.",
+      "notes": "Short experimental study.",
       "meta": {
         "format": "m4a",
         "visualizer": "gyroid-pulse",
@@ -51,7 +51,7 @@
       "title": "KOala Dream",
       "kind": "audio",
       "src": "/audio/fragments/koala-dream.m4a",
-      "notes": "Placeholder notes \u2014 refine credits and description.",
+      "notes": "Short experimental study.",
       "meta": {
         "format": "m4a",
         "visualizer": "gyroid-pulse",

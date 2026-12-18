@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, FormEvent } from "react";
+
 function FocusInput({
   id,
   name,
@@ -7,6 +9,8 @@ function FocusInput({
   autoComplete,
   label,
   required,
+  value,
+  onChange,
 }: {
   id: string;
   name: string;
@@ -14,6 +18,8 @@ function FocusInput({
   autoComplete?: string;
   label: string;
   required?: boolean;
+  value: string;
+  onChange: (value: string) => void;
 }) {
   return (
     <div>
@@ -30,6 +36,8 @@ function FocusInput({
         type={type}
         autoComplete={autoComplete}
         required={required}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
         className="w-full px-4 py-3 text-sm bg-transparent transition-colors"
         style={{
           border: "1px solid var(--line)",
@@ -48,11 +56,55 @@ function FocusInput({
 }
 
 export default function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("sending");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus("success");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else if (data.error === "EMAIL_NOT_CONFIGURED" && data.fallbackMailto) {
+        // Email service not configured, use mailto fallback
+        window.location.href = data.fallbackMailto;
+        setStatus("idle");
+      } else {
+        setStatus("error");
+        setErrorMessage(data.message || "Failed to send message. Please try emailing directly.");
+        if (data.fallbackMailto) {
+          setTimeout(() => {
+            window.location.href = data.fallbackMailto;
+          }, 2000);
+        }
+      }
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage("Network error. Please try emailing directly at rob@robcazin.com");
+    }
+  };
+
   return (
     <form
-      action="mailto:rob@robcazin.com"
-      method="POST"
-      encType="text/plain"
+      onSubmit={handleSubmit}
       aria-label="Contact form"
     >
       <div className="space-y-5">
@@ -62,6 +114,8 @@ export default function ContactForm() {
           label="Name"
           autoComplete="name"
           required
+          value={name}
+          onChange={setName}
         />
         <FocusInput
           id="contact-email"
@@ -70,6 +124,8 @@ export default function ContactForm() {
           label="Email"
           autoComplete="email"
           required
+          value={email}
+          onChange={setEmail}
         />
 
         <div>
@@ -85,6 +141,8 @@ export default function ContactForm() {
             name="message"
             rows={5}
             required
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
             className="w-full px-4 py-3 text-sm bg-transparent resize-none"
             style={{
               border: "1px solid var(--line)",
@@ -100,12 +158,31 @@ export default function ContactForm() {
           />
         </div>
 
+        {status === "success" && (
+          <div
+            className="p-4 text-sm"
+            style={{ background: "var(--surface)", color: "var(--accent)", border: "1px solid var(--line)" }}
+          >
+            Message sent successfully! I'll get back to you soon.
+          </div>
+        )}
+
+        {status === "error" && errorMessage && (
+          <div
+            className="p-4 text-sm"
+            style={{ background: "var(--surface)", color: "#ff6b6b", border: "1px solid var(--line)" }}
+          >
+            {errorMessage}
+          </div>
+        )}
+
         <button
           type="submit"
-          className="px-6 py-3 text-sm font-medium transition-all hover:opacity-80"
+          disabled={status === "sending"}
+          className="px-6 py-3 text-sm font-medium transition-all hover:opacity-80 disabled:opacity-50"
           style={{ background: "var(--accent)", color: "#0a0b0d" }}
         >
-          Send Message
+          {status === "sending" ? "Sending..." : "Send Message"}
         </button>
       </div>
     </form>

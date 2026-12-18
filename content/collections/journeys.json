@@ -41,7 +41,7 @@
       "kind": "audio",
       "src": "/audio/journeys/hope-and-light.mp3",
       "year": 2005,
-      "notes": "Orchestral piece — placeholder copy; refine credits and notes.",
+      "notes": "Orchestral piece from early composing work.",
       "meta": {
         "generative": false,
         "visualizer": "sacred-geometry",
@@ -123,7 +123,7 @@
       "title": "Sustenance",
       "kind": "audio",
       "src": "/audio/journeys/sustenance.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "sacred-geometry"
@@ -134,7 +134,7 @@
       "title": "Cerebration Guitar",
       "kind": "audio",
       "src": "/audio/journeys/cerebration-guitar.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "sacred-geometry"
@@ -145,7 +145,7 @@
       "title": "Absynth Play",
       "kind": "audio",
       "src": "/audio/journeys/absynth-play.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "audio-ripples"
@@ -156,7 +156,7 @@
       "title": "432.1",
       "kind": "audio",
       "src": "/audio/journeys/432-1.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "rainy-days",
@@ -182,7 +182,7 @@
       "title": "Omniscient",
       "kind": "audio",
       "src": "/audio/journeys/omniscient.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "abyssal-fractals",
@@ -208,7 +208,7 @@
       "title": "Rolling Waves",
       "kind": "audio",
       "src": "/audio/journeys/rolling-waves.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "audio-waves",
@@ -245,7 +245,7 @@
       "title": "3 Days in the Desert",
       "kind": "audio",
       "src": "/audio/journeys/3-days-in-the-desert.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "abyssal-fractals",
@@ -271,7 +271,7 @@
       "title": "The Nearest",
       "kind": "audio",
       "src": "/audio/journeys/the-nearest.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "abyssal-fractals",
@@ -297,7 +297,7 @@
       "title": "Adrift",
       "kind": "audio",
       "src": "/audio/journeys/adrift.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "gyroid-pulse",
@@ -323,7 +323,7 @@
       "title": "Home",
       "kind": "audio",
       "src": "/audio/journeys/home.m4a",
-      "notes": "Placeholder notes — refine credits and description.",
+      "notes": "Experimental composition exploring extended harmonic structures.",
       "meta": {
         "format": "m4a",
         "visualizer": "abyssal-fractals",

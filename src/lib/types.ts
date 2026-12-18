@@ -1,11 +1,12 @@
-export type MediaKind = "audio" | "video";
+export type MediaKind = "audio" | "video" | "link" | "tool";
 
 export interface Track {
   id: string;
   title: string;
   collection: string; // collection slug
   kind: MediaKind;
-  src: string; // URL to self-hosted audio/video
+  src?: string; // URL to self-hosted audio/video (optional for link/tool)
+  url?: string; // External URL for link/tool kinds
   poster?: string; // optional artwork/still
   duration?: number; // seconds
   year?: number;
